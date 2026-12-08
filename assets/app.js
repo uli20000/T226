@@ -1,6 +1,6 @@
 
 (()=>{'use strict';
-const API_BASE='https://qhztjliketfujfiwemxh.supabase.co/functions/v1/wl226-api/api/';
+const API_BASE='https://sahmyqmnofhicbmlxsln.supabase.co/functions/v1/wl226-api/api/';
 let sessionToken='';try{sessionToken=sessionStorage.getItem('wl226.session')||''}catch{}
 function rememberSession(token){sessionToken=token||'';try{if(sessionToken)sessionStorage.setItem('wl226.session',sessionToken);else sessionStorage.removeItem('wl226.session')}catch{}}
 function apiFetch(path,options={}){return fetch(API_BASE+path,{...options,credentials:'omit',headers:{...(/^(preview|import|import-batch)(?:\?|$)/.test(path)?{'X-WL-Client-Version':'6'}:{}),...(sessionToken?{Authorization:'Bearer '+sessionToken}:{}),...options.headers}})}
